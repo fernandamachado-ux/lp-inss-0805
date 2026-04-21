@@ -1,0 +1,864 @@
+/* RESET & VARIÁVEIS */
+:root {
+    --color-primary: #0a3a70; /* Azul Institucional Fórmula da Aprovação */
+    --color-primary-light: #185cbc; 
+    --color-primary-dark: #062447;
+    --color-secondary: #8fbf24; /* Verde Aprovação */
+    --color-secondary-hover: #7ba31f;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-bg-light: #f8f9fa;
+    --color-bg-white: #ffffff;
+    --color-error: #e53e3e;
+    
+    --font-main: 'Inter', sans-serif;
+    
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 32px;
+    --spacing-lg: 64px;
+    --spacing-xl: 96px;
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 24px;
+    
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text);
+    background-color: var(--color-bg-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.25;
+}
+
+.section-title.left-align {
+    text-align: left;
+}
+
+.highlight {
+    color: var(--color-secondary);
+}
+
+.highlight-green {
+    color: var(--color-secondary);
+}
+
+/* BOTÕES */
+.btn {
+    display: inline-block;
+    background-color: var(--color-secondary);
+    color: var(--color-bg-white);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: var(--radius-sm);
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(143, 191, 36, 0.3);
+    width: 100%;
+    margin-top: var(--spacing-sm);
+}
+
+@media (min-width: 768px) {
+    .btn {
+        width: auto;
+    }
+}
+
+.btn:hover {
+    background-color: var(--color-secondary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(143, 191, 36, 0.45);
+}
+
+.btn-large {
+    font-size: 1.25rem;
+    padding: 24px 48px;
+    border-radius: var(--radius-md);
+}
+
+/* PLACEHOLDER FORMULÁRIO ELEMENTOR */
+.elementor-form-placeholder {
+    background-color: #f1f5f9;
+    border: 2px dashed #94a3b8;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    width: 100%;
+    transition: all 0.3s;
+}
+
+.elementor-form-placeholder:hover {
+    background-color: #e2e8f0;
+    border-color: var(--color-primary-light);
+}
+
+.elementor-form-placeholder span {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 1.1rem;
+}
+
+/* 1. HERO */
+.section-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-bg-white);
+    padding: 40px 0 var(--spacing-xl);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .hero-container {
+        grid-template-columns: 1.15fr 0.85fr;
+    }
+}
+
+.logo-wrapper {
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+}
+
+@media (min-width: 992px) {
+    .logo-wrapper {
+        text-align: left;
+    }
+}
+
+.logo {
+    max-height: 50px;
+    background: white;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.headline {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+@media (min-width: 992px) {
+    .headline {
+        font-size: 3.25rem;
+        text-align: left;
+    }
+}
+
+.subheadline {
+    font-size: 1.25rem;
+    font-weight: 500;
+    opacity: 0.95;
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+.hero-support-text {
+    font-size: 1.05rem;
+    opacity: 0.8;
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+    line-height: 1.5;
+}
+
+@media (min-width: 992px) {
+    .subheadline, .hero-support-text {
+        text-align: left;
+    }
+}
+
+.highlight-text-yellow {
+    color: #facc15; /* Amarelo vibrante */
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+}
+
+@media (min-width: 992px) {
+    .highlight-text-yellow {
+        text-align: left;
+    }
+}
+
+.hero-cta-area {
+    text-align: center;
+}
+
+@media (min-width: 992px) {
+    .hero-cta-area {
+        text-align: left;
+    }
+}
+
+.hero-form-placeholder {
+    background-color: var(--color-bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* 2. QUEBRA DE CRENÇA */
+.section-belief-break {
+    padding: var(--spacing-lg) 0;
+    background-color: var(--color-bg-light);
+    text-align: center;
+}
+
+.belief-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.4;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .belief-text {
+        font-size: 2.25rem;
+    }
+}
+
+/* 3. PARA QUEM É */
+.section-for-who {
+    padding: var(--spacing-xl) 0;
+}
+
+.for-who-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+    .for-who-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+}
+
+@media (min-width: 992px) {
+    .for-who-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /* Centralizar os dois últimos se houver 5 cards */
+    .for-who-grid .card:nth-child(4),
+    .for-who-grid .card:nth-child(5) {
+        grid-column: span 1.5; /* Aproximação visual ou uso de flex alternativo */
+    }
+    
+    /* Melhor forma: usar flex para os que sobrarem ou grid centralizado */
+}
+
+/* Ajuste fino para o grid de 5 itens */
+@media (min-width: 992px) {
+    .for-who-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .card {
+        flex: 1 1 calc(33.333% - var(--spacing-md));
+        max-width: calc(33.333% - var(--spacing-md));
+    }
+}
+
+.card {
+    background-color: var(--color-bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: #e2e8f0;
+}
+
+.card i {
+    font-size: 3.5rem;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-sm);
+}
+
+.card h3 {
+    font-size: 1.35rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.card p {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* 4. PROBLEMA */
+.section-problem {
+    padding: var(--spacing-xl) 0;
+    background-color: #f8fafc; /* Fundo bem sutil e limpo */
+}
+
+.problem-content {
+    max-width: 850px;
+    margin: 0 auto;
+    background-color: var(--color-bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-top: 6px solid var(--color-error);
+}
+
+@media (min-width: 768px) {
+    .problem-content {
+        padding: var(--spacing-lg) var(--spacing-xl);
+    }
+}
+
+.problem-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.5;
+}
+
+.highlight-quote {
+    background-color: #fffafb; /* Marrom/Vermelho claríssimo sutil */
+    border: 1px solid #fee2e2;
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.highlight-quote p {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.quote-first-line {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+
+.highlight-quote strong {
+    color: var(--color-error);
+    display: block;
+    font-size: 1.85rem;
+    margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+    .highlight-quote p {
+        font-size: 1.85rem;
+    }
+    .highlight-quote strong {
+        font-size: 2.25rem;
+    }
+}
+
+/* 5. AUTORIDADE */
+.section-authority {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-bg-white);
+}
+
+.authority-pre-title {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-lg);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+    .authority-pre-title {
+        font-size: 1.85rem;
+    }
+}
+
+.authority-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    align-items: flex-start; /* Alinhar biografia no topo com a foto */
+}
+
+@media (min-width: 768px) {
+    .authority-container {
+        grid-template-columns: 1fr 1.2fr;
+        gap: var(--spacing-lg);
+    }
+}
+
+.image-placeholder {
+    background-color: #e2e8f0;
+    height: 450px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #64748b;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+}
+
+.image-placeholder i {
+    font-size: 5rem;
+    margin-bottom: 16px;
+    color: #94a3b8;
+}
+
+.authority-text p {
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.125rem;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.authority-text strong {
+    color: var(--color-primary);
+}
+
+/* 6. O QUE VAI APRENDER */
+.section-learn {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-bg-light);
+}
+
+.learn-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 1000px;
+    margin: var(--spacing-md) auto 0;
+}
+
+@media (min-width: 768px) {
+    .learn-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--spacing-md);
+    }
+}
+
+.learn-item {
+    background-color: var(--color-bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center; /* Centralizar verticalmente ícone e texto */
+    border-left: 4px solid var(--color-primary);
+}
+
+@media (min-width: 768px) {
+    .learn-item {
+        flex: 1 1 calc(50% - var(--spacing-md));
+        max-width: calc(50% - var(--spacing-md));
+    }
+}
+
+@media (min-width: 992px) {
+    .learn-item {
+        flex: 1 1 calc(33.333% - var(--spacing-md));
+        max-width: calc(33.333% - var(--spacing-md));
+    }
+}
+
+.learn-item .check-icon {
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    margin-right: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.learn-item p {
+    font-size: 1.05rem;
+    color: var(--color-text);
+}
+
+.learn-item strong {
+    display: block;
+    color: var(--color-primary-dark);
+    margin-bottom: 4px;
+    font-size: 1.15rem;
+}
+
+/* 7. BENEFÍCIO PRINCIPAL */
+.section-benefit {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-primary-dark);
+    color: var(--color-bg-white);
+    text-align: center;
+}
+
+.benefit-head {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--color-bg-white);
+    max-width: 900px;
+    margin: 0 auto 12px;
+}
+
+.benefit-subhead {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-secondary); /* Voltando com o verde para o subhead para dar um toque de cor */
+    max-width: 800px;
+    margin: 0 auto var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.benefit-description {
+    font-size: 1.2rem;
+    color: var(--color-bg-white);
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .benefit-head {
+        font-size: 3rem;
+    }
+    .benefit-subhead {
+        font-size: 1.5rem;
+    }
+}
+
+/* 8. CTA + FORMULÁRIO */
+.section-cta-form {
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.cta-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.cta-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+.bottom-form-placeholder {
+    margin-bottom: var(--spacing-md);
+    background-color: var(--color-bg-white);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 9. SEÇÃO WHATSAPP */
+.section-whatsapp {
+    padding: var(--spacing-lg) 0;
+    background-color: #f0fdf4; /* Fundo verde clarinho moderno */
+    border-top: 1px solid #bbf7d0;
+    border-bottom: 1px solid #bbf7d0;
+}
+
+.whatsapp-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--color-bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .whatsapp-container {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+}
+
+.whatsapp-icon {
+    font-size: 5rem;
+    color: #25D366;
+    margin-bottom: var(--spacing-sm);
+}
+
+@media (min-width: 768px) {
+    .whatsapp-icon {
+        margin-bottom: 0;
+        margin-right: var(--spacing-md);
+    }
+}
+
+.whatsapp-list {
+    list-style: none;
+    margin-top: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.whatsapp-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: #166534;
+    font-size: 1.1rem;
+}
+
+.whatsapp-list i {
+    color: #22c55e;
+    font-size: 1.25rem;
+}
+
+/* 10. FECHAMENTO */
+.section-closing {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-bg-white);
+}
+
+.closing-subtitle {
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+.choices-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .choices-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.choice-card {
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    background-color: var(--color-bg-white);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.choice-card:hover {
+    transform: translateY(-5px);
+}
+
+.choice-card i {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.choice-card p {
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+
+.bad-choice {
+    border-top: 6px solid var(--color-error);
+}
+
+.bad-choice i {
+    color: var(--color-error);
+}
+
+.good-choice {
+    border-top: 6px solid var(--color-secondary);
+}
+
+.good-choice i {
+    color: var(--color-secondary);
+}
+
+.good-choice p {
+    font-weight: 500;
+}
+
+.section-cta-bottom {
+    background-color: var(--color-primary-dark);
+    padding: var(--spacing-xl) 0; /* Aumentado para dar mais destaque e espaço */
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.center-btn {
+    width: 100%;
+}
+
+/* 9. SEÇÃO WHATSAPP */
+.section-whatsapp {
+    padding: var(--spacing-lg) 0;
+    background-color: #f0fdf4;
+    border-top: 1px solid #bbf7d0;
+    border-bottom: 1px solid #bbf7d0;
+}
+
+.whatsapp-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--color-bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.whatsapp-content {
+    text-align: left;
+}
+
+.whatsapp-list {
+    list-style: none;
+    margin-top: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.whatsapp-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: #166534;
+    font-size: 1.1rem;
+}
+
+.whatsapp-list i {
+    color: #22c55e;
+    font-size: 1.25rem;
+}
+
+/* FECHAMENTO LEGAL */
+.section-footer {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+    padding: var(--spacing-md) 0;
+    text-align: center;
+}
+
+.footer-terms {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* ANIMAÇÕES GERAIS */
+.fade-in {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 4px 15px rgba(143, 191, 36, 0.3); }
+    50% { transform: scale(1.04); box-shadow: 0 8px 25px rgba(143, 191, 36, 0.5); }
+    100% { transform: scale(1); box-shadow: 0 4px 15px rgba(143, 191, 36, 0.3); }
+}
+
+.pulse-animation {
+    animation: pulse 2.5s infinite;
+}
