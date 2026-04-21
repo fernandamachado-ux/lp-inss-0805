@@ -770,15 +770,15 @@ img {
 
 .section-cta-bottom {
     background-color: var(--color-primary-dark);
-    padding: var(--spacing-xl) 0; /* Aumentado para dar mais destaque e espaço */
+    padding: var(--spacing-xl) 0;
     text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .center-btn {
-    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--spacing-md); /* Espaço adicional abaixo do botão */
 }
 
 /* 9. SEÇÃO WHATSAPP */
